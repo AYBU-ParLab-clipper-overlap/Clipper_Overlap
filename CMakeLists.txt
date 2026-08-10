@@ -37,8 +37,8 @@ message(STATUS "Eigen version: ${EIGEN3_VERSION_STRING}")
 ###############################################################################
 # METIS & GKlib
 ###############################################################################
-set(METIS_DIR "/arf/home/esalman/libraries/metis-install/")
-set(GKLIB_DIR "/arf/home/esalman/libraries/gklib-install")
+set(METIS_DIR "/arf/home//libraries/metis-install/")
+set(GKLIB_DIR "/arf/home//libraries/gklib-install")
 
 find_library(METIS_LIB metis PATHS ${METIS_DIR}/lib REQUIRED)
 find_path(METIS_INCLUDE_DIR metis.h PATHS ${METIS_DIR}/include REQUIRED)
