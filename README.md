@@ -172,14 +172,6 @@ mpirun -np 8 ./build/demo_clipper graph.txt \
   -oRatio=0.02
 ```
 
-### General Overlap
-
-```bash
-mpirun -np 8 ./build/demo_clipper graph.txt \
-  -pMetis \
-  -oGeneral \
-  -oRatio=0.05
-```
 
 General overlap selects high-degree vertices globally and adds them to partitions other than their original partitions.
 
@@ -190,26 +182,6 @@ mpirun -np 4 ./build/demo_clipper graph.txt \
   -pManual
 ```
 
-This configuration assigns vertices to partitions in round-robin order and does not use METIS.
-
-### Natural Partitioning with Neighborhood Overlap
-
-```bash
-mpirun -np 4 ./build/demo_clipper graph.txt \
-  -pManual \
-  -oNeighbor \
-  -oRatio=0.05
-```
-
-### Recursive METIS Partitioning
-
-```bash
-mpirun -np 8 ./build/demo_clipper graph.txt \
-  -pMetis \
-  -recursive \
-  -oNeighbor \
-  -oRatio=0.05
-```
 
 ### Configuring the METIS Imbalance Factor and Seed
 
@@ -254,17 +226,6 @@ Finally, the local clique sizes are compared using MPI, and the largest clique a
 ### METIS Partitioning
 
 METIS partitions the graph while attempting to reduce the number of edges crossing partition boundaries. DistClipper+ uses vertex degrees as vertex weights to help avoid splitting dense graph regions.
-
-### Natural Partitioning
-
-Natural partitioning assigns vertex \(i\) to partition:
-
-\[
-i \bmod k.
-\]
-
-This mode is mainly provided as a baseline for evaluating the effect of graph-aware partitioning.
-
 
 
 ## Output
